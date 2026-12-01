@@ -184,6 +184,8 @@ birddog:{f:1,pr:['mat'],A:[[126,82],[112,90],[76,92],[80,118],[54,121],[76,118],
   B:[[126,82],[112,90],[76,92],[52,92],[26,90],[76,118],[50,121],[114,106],[114,121],[126,84],[142,80]]},
 side:{f:0,lbl:1,pr:['mat'],A:[[47,92],[60,97],[92,117],[118,121],[118,121],[116,121],[116,121],[61,80],[62,63],[60,121],[46,122],[118,121],[116,121]],
   B:[[47,91],[60,96],[93,110],[118,121],[118,121],[116,121],[116,121],[61,79],[62,62],[60,121],[46,122],[118,121],[116,121]]},
+tap:{f:1,pr:['mat'],A:[[138,72],[126,80],[86,102],[62,120],[48,104],[60,120],[46,104],[127,101],[128,121],[124,101],[125,121]],
+  B:[[138,72],[126,80],[86,102],[62,120],[48,104],[60,120],[46,104],[138,90],[121,79],[124,101],[125,121]]},
 pallof:{top:1,A:[[80,78],[97,82],[120,78],[103,82]],
   B:[[90,84],[99,104],[110,84],[101,104]]},
 bridge:{f:1,pr:['mat'],A:[[40,116],[54,118],[90,118],[112,96],[122,122],[108,96],[118,122],[70,121],[86,121],[68,121],[84,121]],
@@ -224,6 +226,7 @@ calf:['Panturrilha em pé','',1,'Suba na ponta dos pés o mais alto que consegui
 deadbug:['Dead bug','',0,'Lombar colada no chão o tempo todo. Estenda braço e perna opostos devagar, soltando o ar, e volte.'],
 birddog:['Bird dog','',0,'Mãos sob os ombros, joelhos sob o quadril. Estenda braço e perna opostos sem girar o quadril e segure 2 segundos.'],
 side:['Prancha lateral','com joelhos apoiados',0,'Cotovelo embaixo do ombro, joelhos no chão. Suba o quadril até formar uma linha reta dos ombros aos joelhos.'],
+tap:['Prancha com toque no ombro','joelhos apoiados',0,'Prancha alta com joelhos no chão, mãos sob os ombros. Leve uma mão ao ombro oposto, volte e troque. O quadril não pode balançar nem girar; afastar um pouco os joelhos ajuda.'],
 pallof:['Pallof press','com cabo ou elástico',0,'Elástico preso ao lado, na altura do peito. Empurre as mãos à frente sem deixar o tronco girar, e volte devagar.'],
 bridge:['Ponte de glúteo','',0,'Pés firmes no chão, perto do glúteo. Suba o quadril apertando o glúteo, sem arquear a lombar.'],
 incl:['Prancha inclinada','mãos apoiadas num banco',0,'Corpo reto da cabeça aos pés, abdômen e glúteo contraídos. Respire tranquila durante o tempo todo.'],
@@ -242,7 +245,7 @@ plank:['Prancha','',0,'Cotovelos embaixo dos ombros e corpo em linha reta. Não 
 };
 const DAYS=[
 {s:'SEG',l:'Pernas',t:'Pernas & Glúteos',d:'Foco em inferiores e glúteos',x:[['squat',3,'12–15'],['bulg',3,'10–12 · cada perna'],['hip',4,'12–15'],['flex',3,'12–15'],['calf',4,'15–20']]},
-{s:'TER',l:'Core',t:'Core + Cardio leve',d:'Abdômen sem sobrecarregar a lombar',x:[['deadbug',3,'8–10 · cada lado'],['birddog',3,'8–10 · cada lado'],['side',3,'20–30 s · cada lado',25],['pallof',3,'10–12 · cada lado'],['bridge',3,'12–15'],['incl',3,'20–30 s',25],['walk',1,'depois do core']]},
+{s:'TER',l:'Core',t:'Core + Cardio leve',d:'Abdômen sem sobrecarregar a lombar',x:[['deadbug',3,'8–10 · cada lado'],['birddog',3,'8–10 · cada lado'],['side',3,'20–30 s · cada lado',25],['tap',3,'10–12 · cada lado'],['bridge',3,'12–15'],['incl',3,'20–30 s',25],['walk',1,'depois do core']]},
 {s:'QUA',l:'Pernas',t:'Pernas & Glúteos',d:'Mesmos músculos, estímulos diferentes',x:[['lp',3,'12–15'],['ext',3,'12–15'],['stiff',3,'10–12'],['abd',3,'15–20'],['lsmith',3,'10–12 · cada perna']]},
 {s:'QUI',l:'Muay Thai',t:'Muay Thai',d:'Condicionamento + queima',x:[['muay',1,'1 aula'],['bike',1,'20 min']]},
 {s:'SEX',l:'Corpo todo',t:'Corpo todo + Core',d:'Força e definição',x:[['sumo',3,'15'],['push',3,'10–12'],['sbridge',3,'12 · cada perna'],['plank',3,'30–45 s',40]]},
@@ -262,6 +265,7 @@ const fmt=d=>d.getDate()+' '+MES[d.getMonth()];
 const fromK=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 let S={name:'Laviny',rest:60,log:{},kg:{},at:0};
 try{const r=JSON.parse(localStorage.getItem('treino-v1')||'null');if(r&&r.log)S=Object.assign(S,r)}catch(e){}
+for(const k in S.log){const L=S.log[k];if(L.pallof&&!L.tap){L.tap=L.pallof}}
 const today=new Date();let wOff=0;let sel=(today.getDay()+6)%7;
 function save(){S.at=Date.now();try{localStorage.setItem('treino-v1',JSON.stringify(S))}catch(e){}
 }
