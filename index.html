@@ -214,6 +214,8 @@ row:{f:1,pr:['dbW'],A:[[122,43],[110,50],[84,70],[94,96],[100,122],[91,96],[97,1
   B:[[122,43],[110,50],[84,70],[94,96],[100,122],[91,96],[97,122],[96,58],[100,73],[93,58],[97,73]]},
 press:{f:0,spread:1,lbl:1,pr:['dbW','dbW2'],A:[[100,20],[100,34],[100,70],[93,96],[92,122],[107,96],[108,122],[80,50],[82,33],[120,50],[118,33]],
   B:[[100,20],[100,34],[100,70],[93,96],[92,122],[107,96],[108,122],[86,22],[88,7],[114,22],[112,7]]},
+slcurl:{f:1,pr:['mat','towel'],A:[[40,116],[54,118],[92,102],[114,94],[122,122],[110,94],[118,122],[70,121],[86,121],[68,121],[84,121]],
+  B:[[40,116],[54,118],[90,108],[118,114],[146,122],[114,114],[142,122],[70,121],[86,121],[68,121],[84,121]]},
 plank:{f:1,hold:1,pr:['mat'],A:[[136,98],[124,104],[84,108],[62,113],[40,118],[60,113],[38,118],[124,122],[144,122],[120,122],[140,122]],
   B:[[136,97],[124,103],[84,109],[62,113],[40,118],[60,113],[38,118],[124,122],[144,122],[120,122],[140,122]]},
 walk:{f:1,walk:1,pr:[],A:[[102,20],[100,34],[98,70],[108,95],[116,120],[90,95],[80,118],[92,50],[88,64],[106,50],[114,62]],
@@ -240,11 +242,11 @@ PO.relax.B=PO.relax.A;
 
 /* ---------- exercícios ---------- */
 const EX={
-squat:['Agachamento livre','ou no smith',1,'Pés na largura do quadril e peito aberto. Desça como se fosse sentar, joelhos na direção das pontas dos pés, e suba empurrando o chão.'],
-bulg:['Afundo búlgaro','pé de trás no banco',1,'Peito do pé de trás apoiado no banco. Desça reto, com o joelho da frente alinhado ao pé. O esforço fica na perna da frente.'],
-hip:['Hip thrust','elevação de quadril',1,'Parte de cima das costas no banco, queixo levemente para baixo. Suba o quadril apertando o glúteo e segure 1 segundo no topo.'],
+squat:['Agachamento com mochila','mochila nas costas ou abraçada no peito',1,'Em casa: mochila com livros ou garrafas, bem presa nas costas ou abraçada à frente do peito. Pés na largura do quadril e peito aberto. Desça como se fosse sentar, joelhos na direção das pontas dos pés, e suba empurrando o chão.'],
+bulg:['Afundo búlgaro','pé de trás no sofá ou numa cadeira',1,'Em casa: apoie o pé de trás no sofá ou numa cadeira firme e segure a mochila ou garrafas. Peito do pé de trás apoiado no banco. Desça reto, com o joelho da frente alinhado ao pé. O esforço fica na perna da frente.'],
+hip:['Hip thrust','costas no sofá, mochila no quadril',1,'Em casa: costas apoiadas na borda do sofá e a mochila pesada sobre o quadril, segurando com as mãos. Parte de cima das costas no banco, queixo levemente para baixo. Suba o quadril apertando o glúteo e segure 1 segundo no topo.'],
 flex:['Cadeira flexora','se tiver na academia',1,'Ajuste o rolo logo acima do calcanhar. Puxe dobrando os joelhos e volte devagar, sem soltar o peso.'],
-calf:['Panturrilha em pé','',1,'Suba na ponta dos pés o mais alto que conseguir, segure 1 segundo e desça controlando.'],
+calf:['Panturrilha em pé','num degrau, com mochila',1,'Em casa: ponta dos pés num degrau ou livro grosso, mochila nas costas e uma mão na parede para equilibrar. Suba na ponta dos pés o mais alto que conseguir, segure 1 segundo e desça controlando.'],
 deadbug:['Dead bug','',0,'Lombar colada no chão o tempo todo. Estenda braço e perna opostos devagar, soltando o ar, e volte.'],
 birddog:['Bird dog','',0,'Mãos sob os ombros, joelhos sob o quadril. Estenda braço e perna opostos sem girar o quadril e segure 2 segundos.'],
 side:['Prancha lateral','com joelhos apoiados',0,'Cotovelo embaixo do ombro, joelhos no chão. Suba o quadril até formar uma linha reta dos ombros aos joelhos.'],
@@ -265,10 +267,11 @@ push:['Flexão de braço','apoiando os joelhos, se precisar',0,'Corpo reto dos j
 sbridge:['Elevação de quadril unilateral','uma perna de cada vez',0,'Uma perna estendida no alto. Suba o quadril com a outra, sem deixar o quadril cair para o lado.'],
 row:['Remada curvada','com 2 garrafas d’água ou galões',1,'Em casa: use 2 garrafas de 2 L ou galões de 5 L (ou uma mochila com livros). Joelhos levemente dobrados, tronco inclinado e coluna reta. Puxe os cotovelos para trás, rente ao corpo, apertando as costas, e desça devagar.'],
 press:['Desenvolvimento de ombro','com 2 garrafas d’água',1,'Em casa: garrafas de 1,5 a 2 L (cheias de água ou areia para pesar mais). Comece com elas na altura dos ombros, empurre para cima sem arquear a lombar, abdômen firme, e desça controlando.'],
+slcurl:['Flexora com toalha','deitada, calcanhares deslizando',0,'Em casa, num piso liso: deitada, calcanhares sobre uma toalha (ou de meias). Suba o quadril e, mantendo-o no alto, deslize os pés para longe e puxe de volta usando a parte de trás da coxa. Ficou fácil? Faça com uma perna só.'],
 plank:['Prancha','',0,'Cotovelos embaixo dos ombros e corpo em linha reta. Não deixe o quadril subir nem cair.']
 };
 const DAYS=[
-{s:'SEG',l:'Pernas',t:'Pernas & Glúteos',d:'Foco em inferiores e glúteos',x:[['squat',3,'12–15'],['bulg',3,'10–12 · cada perna'],['hip',4,'12–15'],['flex',3,'12–15'],['calf',4,'15–20']]},
+{s:'SEG',l:'Pernas',t:'Pernas & Glúteos',d:'Foco em inferiores e glúteos',x:[['squat',3,'12–15'],['bulg',3,'10–12 · cada perna'],['hip',4,'12–15'],['slcurl',3,'10–12'],['calf',4,'15–20']]},
 {s:'TER',l:'Core',t:'Core + Cardio leve',d:'Abdômen sem sobrecarregar a lombar',x:[['deadbug',3,'8–10 · cada lado'],['birddog',3,'8–10 · cada lado'],['side',3,'20–30 s · cada lado',25],['tap',3,'10–12 · cada lado'],['bridge',3,'12–15'],['incl',3,'20–30 s',25],['walk',1,'depois do core']]},
 {s:'QUA',l:'Pernas',t:'Pernas & Glúteos',d:'Mesmos músculos, estímulos diferentes',x:[['lp',3,'12–15'],['ext',3,'12–15'],['stiff',3,'10–12'],['abd',3,'15–20'],['lsmith',3,'10–12 · cada perna']]},
 {s:'QUI',l:'Muay Thai',t:'Muay Thai',d:'Condicionamento + queima',x:[['muay',1,'1 aula'],['bike',1,'20 min']]},
@@ -319,6 +322,7 @@ const PROPS={
  plateBack:p=>{const c=[p[1][0]-5,p[1][1]+2];return '<g data-mid>'+ci(c,9,'pl')+ci(c,2.5,'ph')+'</g>'},
  band:p=>`<line x1="35" y1="52" x2="${p[8][0]}" y2="${p[8][1]}" class="bd" stroke-width="2.5"/>`,
  plateW:p=>ci(p[8],10,'pl')+ci(p[8],3,'ph'),
+ towel:p=>`<rect x="${p[4][0]-6}" y="122" width="22" height="4" rx="2" class="pd"/>`,
  dbW2:p=>`<rect x="${p[10][0]-8}" y="${p[10][1]-2.5}" width="16" height="5" rx="2" class="pl"/>`,
  dbW:p=>`<rect x="${p[8][0]-8}" y="${p[8][1]-2.5}" width="16" height="5" rx="2" class="pl"/>`,
  dbV:p=>`<rect x="${(p[8][0]+p[10][0])/2-3}" y="${p[8][1]}" width="6" height="16" rx="2" class="pl"/><rect x="${(p[8][0]+p[10][0])/2-7}" y="${p[8][1]+12}" width="14" height="6" rx="2" class="pl"/>`,
