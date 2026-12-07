@@ -134,6 +134,24 @@ h3.t{font-size:20px;margin:26px 0 10px}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 @media(prefers-reduced-motion:reduce){#party i{display:none}.bar i{transition:none}}
 .foot{color:var(--mute);font-size:13px;margin:24px 0 0}
+.mks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(max-width:600px){.mks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mk{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 12px;text-align:left;min-height:44px}
+.mk small{display:block;font-weight:800;color:var(--mute);font-size:13px}
+.mk b{font-size:22px;font-weight:900;white-space:nowrap}.mk b span{font-size:13px;color:var(--mute)}
+.mk em{display:block;font-style:normal;font-size:13px;font-weight:800;color:var(--mute);white-space:nowrap}
+.mk.on{border-color:var(--rose);background:var(--blush)}
+.medfig{position:relative;height:210px;background:var(--card);border-radius:20px}
+.medfig svg{position:absolute;inset:0;width:100%;height:100%}
+.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--mute);margin:8px 4px 0}
+.leg i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.mform{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-top:14px}
+@media(max-width:700px){.mform{grid-template-columns:repeat(2,minmax(0,1fr))}.mform .dt,.mform .go{grid-column:1/-1}}
+.mform label{display:grid;gap:4px;font-weight:800;font-size:13px;color:var(--mute)}
+.mform input{height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;width:100%}
+.mform button{height:44px;border:0;border-radius:12px;background:var(--rose);color:#fff;font-weight:900;padding:0 18px}
+.del{height:36px;min-width:36px;border-radius:10px;border:2px solid var(--line);background:transparent;font-weight:900;color:var(--mute);padding:0 8px}
+.del.ask{border-color:var(--rose);color:var(--rose)}
 </style>
 </head>
 <body>
@@ -192,6 +210,10 @@ bridge:{f:1,pr:['mat'],A:[[40,116],[54,118],[90,118],[112,96],[122,122],[108,96]
   B:[[40,116],[54,118],[92,102],[114,94],[122,122],[110,94],[118,122],[70,121],[86,121],[68,121],[84,121]]},
 incl:{f:1,hold:1,pr:['bench3'],A:[[136,68],[124,74],[84,96],[62,110],[40,122],[60,110],[38,122],[126,88],[128,100],[122,88],[124,100]],
   B:[[136,67],[124,73],[84,98],[62,110],[40,122],[60,110],[38,122],[126,87],[128,100],[122,87],[124,100]]},
+row:{f:1,pr:['dbW'],A:[[122,43],[110,50],[84,70],[94,96],[100,122],[91,96],[97,122],[111,66],[112,82],[108,66],[109,82]],
+  B:[[122,43],[110,50],[84,70],[94,96],[100,122],[91,96],[97,122],[96,58],[100,73],[93,58],[97,73]]},
+press:{f:0,spread:1,lbl:1,pr:['dbW','dbW2'],A:[[100,20],[100,34],[100,70],[93,96],[92,122],[107,96],[108,122],[80,50],[82,33],[120,50],[118,33]],
+  B:[[100,20],[100,34],[100,70],[93,96],[92,122],[107,96],[108,122],[86,22],[88,7],[114,22],[112,7]]},
 plank:{f:1,hold:1,pr:['mat'],A:[[136,98],[124,104],[84,108],[62,113],[40,118],[60,113],[38,118],[124,122],[144,122],[120,122],[140,122]],
   B:[[136,97],[124,103],[84,109],[62,113],[40,118],[60,113],[38,118],[124,122],[144,122],[120,122],[140,122]]},
 walk:{f:1,walk:1,pr:[],A:[[102,20],[100,34],[98,70],[108,95],[116,120],[90,95],[80,118],[92,50],[88,64],[106,50],[114,62]],
@@ -241,6 +263,8 @@ bike:['Caminhada ou bike leve','depois do Muay Thai, se der',0,'Ritmo leve, só 
 sumo:['Agachamento sumô','',1,'Pés bem afastados e pontas para fora. Desça com o tronco ereto, os joelhos abrindo na direção dos pés.'],
 push:['Flexão de braço','apoiando os joelhos, se precisar',0,'Corpo reto dos joelhos à cabeça. Desça o peito entre as mãos e empurre o chão para subir.'],
 sbridge:['Elevação de quadril unilateral','uma perna de cada vez',0,'Uma perna estendida no alto. Suba o quadril com a outra, sem deixar o quadril cair para o lado.'],
+row:['Remada curvada','com halteres ou elástico',1,'Joelhos levemente dobrados, tronco inclinado e coluna reta. Puxe os cotovelos para trás, rente ao corpo, apertando as costas, e desça devagar.'],
+press:['Desenvolvimento de ombro','com halteres, em pé ou sentada',1,'Halteres na altura dos ombros. Empurre para cima sem arquear a lombar, abdômen firme, e desça controlando.'],
 plank:['Prancha','',0,'Cotovelos embaixo dos ombros e corpo em linha reta. Não deixe o quadril subir nem cair.']
 };
 const DAYS=[
@@ -248,7 +272,7 @@ const DAYS=[
 {s:'TER',l:'Core',t:'Core + Cardio leve',d:'Abdômen sem sobrecarregar a lombar',x:[['deadbug',3,'8–10 · cada lado'],['birddog',3,'8–10 · cada lado'],['side',3,'20–30 s · cada lado',25],['tap',3,'10–12 · cada lado'],['bridge',3,'12–15'],['incl',3,'20–30 s',25],['walk',1,'depois do core']]},
 {s:'QUA',l:'Pernas',t:'Pernas & Glúteos',d:'Mesmos músculos, estímulos diferentes',x:[['lp',3,'12–15'],['ext',3,'12–15'],['stiff',3,'10–12'],['abd',3,'15–20'],['lsmith',3,'10–12 · cada perna']]},
 {s:'QUI',l:'Muay Thai',t:'Muay Thai',d:'Condicionamento + queima',x:[['muay',1,'1 aula'],['bike',1,'20 min']]},
-{s:'SEX',l:'Corpo todo',t:'Corpo todo + Core',d:'Força e definição',x:[['sumo',3,'15'],['push',3,'10–12'],['sbridge',3,'12 · cada perna'],['plank',3,'30–45 s',40]]},
+{s:'SEX',l:'Corpo todo',t:'Corpo todo + Core',d:'Força e definição',x:[['sumo',3,'15'],['push',3,'10–12'],['row',3,'10–12'],['press',3,'10–12'],['sbridge',3,'12 · cada perna'],['plank',3,'30–45 s',40]]},
 {s:'SÁB',l:'Cardio',t:'Cardio leve',d:'Ou descanso, se estiver muito cansada',x:[['walk',1,'30–40 min · ar livre, esteira ou bike']]},
 {s:'DOM',l:'Descanso',t:'Descanso',d:'Recuperar também faz parte do treino',x:[]}
 ];
@@ -266,6 +290,7 @@ const fromK=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)}
 let S={name:'Laviny',rest:60,log:{},kg:{},at:0};
 try{const r=JSON.parse(localStorage.getItem('treino-v1')||'null');if(r&&r.log)S=Object.assign(S,r)}catch(e){}
 for(const k in S.log){const L=S.log[k];if(L.pallof&&!L.tap){L.tap=L.pallof}}
+if(!Array.isArray(S.med))S.med=[{id:1,d:'2026-12-02',w:46.75,f:23.2,m:33.93},{id:2,d:'2026-12-07',w:46.45,f:24.0,m:33.35}];
 const today=new Date();let wOff=0;let sel=(today.getDay()+6)%7;
 function save(){S.at=Date.now();try{localStorage.setItem('treino-v1',JSON.stringify(S))}catch(e){}
 }
@@ -294,6 +319,7 @@ const PROPS={
  plateBack:p=>{const c=[p[1][0]-5,p[1][1]+2];return '<g data-mid>'+ci(c,9,'pl')+ci(c,2.5,'ph')+'</g>'},
  band:p=>`<line x1="35" y1="52" x2="${p[8][0]}" y2="${p[8][1]}" class="bd" stroke-width="2.5"/>`,
  plateW:p=>ci(p[8],10,'pl')+ci(p[8],3,'ph'),
+ dbW2:p=>`<rect x="${p[10][0]-8}" y="${p[10][1]-2.5}" width="16" height="5" rx="2" class="pl"/>`,
  dbW:p=>`<rect x="${p[8][0]-8}" y="${p[8][1]-2.5}" width="16" height="5" rx="2" class="pl"/>`,
  dbV:p=>`<rect x="${(p[8][0]+p[10][0])/2-3}" y="${p[8][1]}" width="6" height="16" rx="2" class="pl"/><rect x="${(p[8][0]+p[10][0])/2-7}" y="${p[8][1]+12}" width="14" height="6" rx="2" class="pl"/>`,
  padA:p=>ci([p[4][0]+3,p[4][1]],5,'pd'),
@@ -427,19 +453,66 @@ function renderProg(){const m0=mon(today);const ws=[];for(let w=7;w>=0;w--){cons
     return `<div class="li"><div>${EX[id][0]}<br><small>desde ${fmt(fromK(a[0][0]))}: ${esc(f)} kg</small></div><div class="v">${esc(l)} kg${d>0?`<br><small class="up">+${d} kg</small>`:''}</div></div>`}).join('');
   $('#v-prog').innerHTML=`<h2>Seu progresso</h2>
   <div class="cards"><div class="k"><b>${ws[7][1]}/${GOAL}</b><span>treinos nesta semana</span></div><div class="k"><b>${streak}</b><span>${streak===1?'semana seguida':'semanas seguidas'} batendo a meta</span></div><div class="k"><b>${allDone.length}</b><span>treinos completos no total</span></div></div>
+  <h3 class="t">Medidas</h3>${medHTML()}
   <h3 class="t">Últimas 8 semanas</h3><div class="panel" style="padding:12px 16px">${ws.map(([m,c])=>`<div class="wk"><span>${fmt(m)}</span><div class="tr"><i style="width:${Math.min(100,c/6*100)}%"></i><s style="left:${GOAL/6*100}%"></s></div><em>${c}</em></div>`).join('')}<p class="foot" style="margin:6px 0 0">A linha marca a meta de ${GOAL} treinos (seg a sex). Sábado conta como bônus.</p></div>
   <h3 class="t">Cargas</h3><div class="panel">${kgRows||'<div class="empty">Anote os kg nos exercícios com peso e a evolução aparece aqui.</div>'}</div>
-  <h3 class="t">Treinos concluídos</h3><div class="panel">${allDone.slice(0,12).map(k=>{const d=fromK(k);return `<div class="li"><div>${DAYS[(d.getDay()+6)%7].t}</div><div class="v"><small>${fmt(d)}</small></div></div>`}).join('')||'<div class="empty">Nenhum ainda. O primeiro é o mais importante!</div>'}</div>`}
+  <h3 class="t">Treinos concluídos</h3><div class="panel">${allDone.slice(0,12).map(k=>{const d=fromK(k);return `<div class="li"><div>${DAYS[(d.getDay()+6)%7].t}</div><div class="v"><small>${fmt(d)}</small></div></div>`}).join('')||'<div class="empty">Nenhum ainda. O primeiro é o mais importante!</div>'}</div>`;
+  medBind()}
+const MET=[['c','Cintura','cm'],['w','Peso','kg'],['f','Gordura','%'],['m','Músculo','kg']];
+let met='c';
+const medSorted=()=>(S.med||[]).slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+const num=v=>{if(v==null||v==='')return null;const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+const f1=v=>String(Math.round(v*100)/100).replace('.',',');
+function medHTML(){const L=medSorted();
+  const kp=MET.map(([k,n,u])=>{const a=L.filter(e=>e[k]!=null);if(!a.length)return `<button class="mk${met===k?' on':''}" data-met="${k}"><small>${n}</small><b>—</b><em>sem registro</em></button>`;
+    const last=a[a.length-1],lt=fromK(last.d).getTime();let ref=null;for(const e of a){if(fromK(e.d).getTime()<=lt-27*864e5)ref=e}if(!ref&&a.length>1)ref=a[0];
+    const d=ref?Math.round((last[k]-ref[k])*100)/100:null;
+    return `<button class="mk${met===k?' on':''}" data-met="${k}"><small>${n}</small><b>${f1(last[k])} <span>${u}</span></b><em>${d==null?fmt(fromK(last.d)):(d>0?'+':d<0?'−':'±')+f1(Math.abs(d))+' '+u+' desde '+fmt(fromK(ref.d))}</em></button>`}).join('');
+  const rows=L.slice().reverse().map(e=>`<div class="li"><div>${fmt(fromK(e.d))}<br><small>${MET.filter(([k])=>e[k]!=null).map(([k,n,u])=>n+' '+f1(e[k])+' '+u).join(' · ')}</small></div><div class="v"><button class="del" data-del="${esc(e.id)}" aria-label="Apagar medida">×</button></div></div>`).join('');
+  return `<div class="mks">${kp}</div>
+  <div class="medfig"><svg id="medsvg" role="img" aria-label="Evolução da medida selecionada"></svg></div>
+  <div class="leg"><span><i style="background:var(--mute);opacity:.6"></i>cada medição</span><span><i style="background:var(--rose)"></i>média de 4 semanas</span></div>
+  <form class="mform" id="mform"><label class="dt">Data<input type="date" id="md" value="${dk(today)}"></label>
+  <label>Cintura (cm)<input id="mc" inputmode="decimal" placeholder="—"></label><label>Peso (kg)<input id="mw" inputmode="decimal" placeholder="—"></label>
+  <label>Gordura (%)<input id="mf" inputmode="decimal" placeholder="—"></label><label>Músculo (kg)<input id="mm" inputmode="decimal" placeholder="—"></label>
+  <button class="go" type="submit">Salvar</button></form>
+  <details style="margin-top:10px"><summary>Como medir certinho</summary><p>Uma vez por semana, sempre no mesmo dia, de manhã, em jejum, depois de ir ao banheiro e antes de treinar. A cintura vai com fita métrica na altura do umbigo, sem encolher a barriga. Olhe a média de 4 semanas: uma medição isolada varia muito com água e comida.</p></details>
+  <div class="panel" style="margin-top:12px">${rows||'<div class="empty">Nenhuma medida ainda.</div>'}</div>`}
+let medRO=null;
+function medBind(){const f=$('#mform');if(!f)return;
+  document.querySelectorAll('.mk').forEach(b=>b.onclick=()=>{met=b.dataset.met;document.querySelectorAll('.mk').forEach(x=>x.classList.toggle('on',x===b));drawMed()});
+  f.onsubmit=e=>{e.preventDefault();const d=$('#md').value||dk(today);const v={c:num($('#mc').value),w:num($('#mw').value),f:num($('#mf').value),m:num($('#mm').value)};
+    if(Object.values(v).every(x=>x==null))return;S.med=S.med||[];let ex=S.med.find(x=>x.d===d);
+    if(!ex){ex={id:Date.now().toString(36),d};S.med.push(ex)}for(const k in v)if(v[k]!=null)ex[k]=v[k];save();renderProg()};
+  document.querySelectorAll('.del').forEach(b=>b.onclick=()=>{if(!b.classList.contains('ask')){b.classList.add('ask');b.textContent='Apagar?';return}
+    S.med=S.med.filter(x=>String(x.id)!==b.dataset.del);save();renderProg()});
+  if(medRO)medRO.disconnect();medRO=new ResizeObserver(()=>drawMed());medRO.observe($('#medsvg'));drawMed()}
+function drawMed(){const s=$('#medsvg');if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const [k,n,u]=MET.find(m=>m[0]===met);const pts=medSorted().filter(e=>e[k]!=null).map(e=>[fromK(e.d).getTime(),e[k]]);
+  if(pts.length<2){s.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" style="fill:var(--mute);font:700 14px Nunito,sans-serif">${pts.length?'Registre mais uma medida de '+n.toLowerCase()+' para ver o gráfico':'Ainda sem medidas de '+n.toLowerCase()}</text>`;return}
+  const avg=pts.map(([t])=>{const w=pts.filter(([t2])=>t2<=t&&t2>t-28*864e5);return [t,w.reduce((a,b)=>a+b[1],0)/w.length]});
+  const L=44,R=18,T=18,B=30;let t0=pts[0][0],t1=pts[pts.length-1][0];if(t1===t0)t1=t0+864e5;
+  let lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1]));const span=Math.max(hi-lo,k==='w'||k==='m'?1:k==='c'?2:1);const mid=(hi+lo)/2;lo=mid-span*.65;hi=mid+span*.65;
+  const X=t=>L+(t-t0)/(t1-t0)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  let g='';for(let i=0;i<3;i++){const v=lo+(hi-lo)*(i+.5)/3;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)" stroke-dasharray="3 4"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" style="fill:var(--mute);font:700 12px Nunito,sans-serif">${f1(Math.round(v*10)/10)}</text>`}
+  const path=a=>a.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('');
+  g+=`<path d="${path(pts)}" fill="none" style="stroke:var(--mute)" stroke-width="1.5" opacity=".5"/>`;
+  g+=pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" style="fill:var(--card);stroke:var(--mute)" stroke-width="2"/>`).join('');
+  g+=`<path d="${path(avg)}" fill="none" style="stroke:var(--rose)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const lp=avg[avg.length-1];g+=`<circle cx="${X(lp[0])}" cy="${Y(lp[1])}" r="5" style="fill:var(--rose)"/>`;
+  const dl=t=>{const d=new Date(t);return d.getDate()+'/'+(d.getMonth()+1)};
+  g+=`<text x="${L}" y="${H-8}" style="fill:var(--mute);font:700 12px Nunito,sans-serif">${dl(t0)}</text><text x="${W-R}" y="${H-8}" text-anchor="end" style="fill:var(--mute);font:700 12px Nunito,sans-serif">${dl(t1)}</text>`;
+  s.innerHTML=g}
 
 /* ---------- dicas e ajustes ---------- */
 function renderDicas(){$('#v-dicas').innerHTML=`<h2>Dicas pra definir</h2>
  <div class="tips">
- <div class="tip hl"><h3>Lembre-se</h3><ul><li>Não dá pra escolher de onde vai perder gordura, mas com constância a barriga define.</li><li>Qualidade vale mais que quantidade.</li></ul></div>
- <div class="tip"><h3>Seu objetivo</h3><ul><li>Reduzir gordura abdominal</li><li>Definir a barriga</li><li>Manter e ganhar músculo</li><li>Cintura marcada</li></ul></div>
- <div class="tip"><h3>Alimentação</h3><ul><li>Déficit calórico leve, sem se privar demais.</li><li>Proteína todo dia: ovos, frango, peixe, leguminosas.</li><li>Água: 2 a 3 litros por dia.</li><li>Menos açúcar, álcool e ultraprocessados.</li><li>Dormir bem, 7 a 8 horas.</li></ul></div>
+ <div class="tip hl"><h3>Lembre-se</h3><ul><li>A barriga define com músculo e constância. Não precisa passar fome.</li><li>Qualidade vale mais que quantidade.</li></ul></div>
+ <div class="tip"><h3>Seu objetivo</h3><ul><li>Definir a barriga</li><li>Ganhar músculo</li><li>Cintura marcada</li><li>Ossos e postura fortes</li></ul></div>
+ <div class="tip"><h3>Alimentação</h3><ul><li>Sem déficit: coma o suficiente para ganhar músculo sem perder peso.</li><li>Proteína em todas as refeições: ovos, frango, peixe, leguminosas, iogurte.</li><li>Água: 2 a 3 litros por dia.</li><li>Menos açúcar, álcool e ultraprocessados.</li><li>Dormir bem, 7 a 8 horas.</li></ul></div>
  <div class="tip"><h3>Cuidados com a lombar</h3><ul><li>Prefira exercícios que estabilizam o core (dead bug, bird dog, prancha).</li><li>Evite abdominais tradicionais, como sit-up e bicicleta.</li><li>Movimento controlado, lombar encostada no chão.</li><li>Sentiu dor? Pare e procure um fisioterapeuta.</li></ul></div>
- <div class="tip"><h3>Progressão</h3><ul><li>Aumente a carga ou as repetições com o tempo.</li><li>Tente fazer cada exercício com melhor técnica.</li><li>Ficou fácil? Adicione 1 série ou mais tempo de cardio.</li></ul></div>
- <div class="tip"><h3>Resumo da semana</h3><ul><li>Abdômen: 3×</li><li>Pernas e glúteos: 2×</li><li>Muay Thai: 1×</li><li>Cardio leve: 1–2×</li><li>Descanso: 2 dias</li></ul></div>
+ <div class="tip"><h3>Progressão</h3><ul><li>Aumente a carga ou as repetições com o tempo.</li><li>Tente fazer cada exercício com melhor técnica.</li><li>Ficou fácil? Aumente a carga ou adicione 1 série.</li></ul></div>
+ <div class="tip"><h3>Resumo da semana</h3><ul><li>Abdômen: 3×</li><li>Pernas e glúteos: 2×</li><li>Braços e costas: 1×</li><li>Muay Thai: 1×</li><li>Cardio leve: 1–2×</li><li>Descanso: 2 dias</li></ul></div>
  </div>
  <h3 class="t">Ajustes</h3><div class="panel" style="padding:16px"><div class="set-f">
  <label>Seu nome<input id="fname" maxlength="30" value="${esc(S.name)}"></label>
